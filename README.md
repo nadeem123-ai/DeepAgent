@@ -158,10 +158,6 @@ python langchain_agent/langchain_agent.py
 | [MemoryRAG-LlamaIndex](https://github.com/nadeem123-ai/MemoryRAG-LlamaIndex) | Multi-PDF RAG | ✅ Done |
 | [AdvancedRAG-LlamaIndex](https://github.com/nadeem123-ai/AdvancedRAG-LlamaIndex) | Production RAG | ✅ Done |
 | **DeepAgent** | AI Agent with LangChain | 🔨 Building |
-| LangGraph Agent | Graph-based agents | 📋 Next |
-| Agentic RAG | RAG + Agents | 📋 Planned |
-| Multi-Agent System | CrewAI + LangGraph | 📋 Planned |
-| Production API | FastAPI + Docker | 📋 Planned |
 
 ---
 
@@ -169,8 +165,6 @@ python langchain_agent/langchain_agent.py
 
 **Muhammad Nadeem**
 - GitHub: [@nadeem123-ai](https://github.com/nadeem123-ai)
-- LinkedIn: [linkedin.com/in/muhammad-nadeem](https://linkedin.com/in/muhammad-nadeem)
-
 ---
 
 ## ⭐ If this helped you understand how agents work, give it a star!

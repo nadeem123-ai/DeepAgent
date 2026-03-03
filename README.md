@@ -1,6 +1,6 @@
 # 🤖 DeepAgent
 
-> **I built this to understand how AI agents really work — from the ReAct loop concept to a working LangChain agent.**
+> **I built this to understand how AI agents really work — from the ReAct loop concept to a working LangChain agent with real-time web search.**
 
 Part of my **Deep Series** where I build every AI system from the ground up before using any framework.
 
@@ -12,6 +12,7 @@ Most people jump straight into LangChain and use agents without understanding wh
 
 1. **First I studied the ReAct loop manually** — understood every piece before touching a framework
 2. **Then I built the agent with LangChain** — now I understand every abstraction
+3. **Then I added real tools** — Wikipedia + Tavily real-time web search
 
 ---
 
@@ -49,9 +50,16 @@ Final Answer: The result is 1350
 ```
 DeepAgent/
 ├── langchain_agent/
-│   └── langchain_agent.py   ← ReAct agent built with LangChain
-├── tools/                   ← Custom tools (coming soon)
-├── docs/                    ← Documents for testing
+│   └── langchain_agent.py   ← agent setup + run
+├── tools/
+│   ├── __init__.py          ← exports all_tools list
+│   ├── calculator.py        ← math tool
+│   ├── weather.py           ← weather tool
+│   ├── word_counter.py      ← word count tool
+│   └── search.py            ← Wikipedia + Tavily
+├── docs/                    ← documents for testing
+├── .env                     ← API keys (not committed)
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
@@ -60,7 +68,7 @@ DeepAgent/
 
 ## 🔧 What I Built
 
-### LangChain ReAct Agent (`langchain_agent/langchain_agent.py`)
+### LangChain ReAct Agent
 
 | Component | What It Does |
 |---|---|
@@ -69,12 +77,17 @@ DeepAgent/
 | `create_react_agent` | Combines LLM + tools + prompt |
 | `AgentExecutor` | Runs the full ReAct loop |
 | `handle_parsing_errors=True` | Catches format errors automatically |
+| `sys.path` fix | Allows clean import from tools/ folder |
 
-**Tools:**
-- `calculator` — evaluates math expressions
-- `get_weather` — returns weather for major cities
-- `word_counter` — counts words and characters in text
-- `wikipedia` — real Wikipedia search
+### Tools
+
+| Tool | Type | Description |
+|---|---|---|
+| `calculator` | Custom | Evaluates math expressions |
+| `get_weather` | Custom | Returns weather for major cities |
+| `word_counter` | Custom | Counts words and characters |
+| `wikipedia` | Real API | Searches Wikipedia knowledge base |
+| `tavily` | Real API | Real-time web search |
 
 ---
 
@@ -87,7 +100,8 @@ DeepAgent/
 | Two cities weather | ✅ Both answered | Multi-step tool calling |
 | Word count | ✅ Correct | 9 words |
 | Unknown city (Kot Adu) | ✅ Honest answer | Did not hallucinate |
-| Wikipedia search | ✅ Works | Real search result |
+| Wikipedia — Allama Iqbal | ✅ Works | Clean answer in 1 step |
+| Tavily — Muhammad Nadeem | ✅ Works | Found real website + LinkedIn |
 
 ---
 
@@ -97,6 +111,7 @@ DeepAgent/
 - Python 3.10+
 - [Ollama](https://ollama.ai) installed and running
 - `mistral` model: `ollama pull mistral`
+- Tavily API key from [app.tavily.com](https://app.tavily.com)
 
 ### Installation
 
@@ -107,6 +122,11 @@ python -m venv venv
 venv\Scripts\activate        # Windows
 source venv/bin/activate     # Mac/Linux
 pip install -r requirements.txt
+```
+
+### Setup `.env` file
+```
+TAVILY_API_KEY=your_tavily_api_key_here
 ```
 
 ### Run the Agent
@@ -123,8 +143,10 @@ python langchain_agent/langchain_agent.py
 | Python | 3.10+ | Core language |
 | Ollama + Mistral | Latest | Local LLM |
 | LangChain | 0.3.25 | Agent framework |
-| LangChain Community | 0.3.24 | Wikipedia tool |
+| LangChain Community | 0.3.24 | Wikipedia + Tavily tools |
 | LangChain Core | 0.3.59 | Core abstractions |
+| Tavily | Latest | Real-time web search |
+| Wikipedia API | Latest | Knowledge base search |
 
 ---
 
@@ -145,6 +167,12 @@ python langchain_agent/langchain_agent.py
 
 5. AgentExecutor handles what would take 60+ lines manually
    → Now I understand why every abstraction exists
+
+6. Separate tools into their own files
+   → Adding a new tool = create one file + update __init__.py
+
+7. Always load .env before tool initialization
+   → Tavily needs the API key at import time, not at call time
 ```
 
 ---
@@ -157,7 +185,7 @@ python langchain_agent/langchain_agent.py
 | [MemoryRAG](https://github.com/nadeem123-ai/MemoryRAG) | RAG with memory | ✅ Done |
 | [MemoryRAG-LlamaIndex](https://github.com/nadeem123-ai/MemoryRAG-LlamaIndex) | Multi-PDF RAG | ✅ Done |
 | [AdvancedRAG-LlamaIndex](https://github.com/nadeem123-ai/AdvancedRAG-LlamaIndex) | Production RAG | ✅ Done |
-| **DeepAgent** | AI Agent with LangChain | 🔨 Building |
+| **DeepAgent** | AI Agent with LangChain + Tavily | ✅ Done |
 
 ---
 
@@ -165,6 +193,8 @@ python langchain_agent/langchain_agent.py
 
 **Muhammad Nadeem**
 - GitHub: [@nadeem123-ai](https://github.com/nadeem123-ai)
+- LinkedIn: [muhammad-nadeem](https://www.linkedin.com/in/muhammad-nadeem-a6912325b)
+
 ---
 
 ## ⭐ If this helped you understand how agents work, give it a star!

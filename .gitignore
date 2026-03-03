@@ -25,3 +25,6 @@ Thumbs.db
 
 # Docs folder (private PDFs)
 docs/
+
+# Tavily cache
+.tavily/
